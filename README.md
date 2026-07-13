@@ -83,12 +83,12 @@ The database also implements SQL Views for reporting, Stored Procedures for reus
 1. Suppliers provide products to the store.
 2. Purchase transactions are recorded in the Purchases table.
 3. Purchase Details store the purchased products.
-4. The `trg_add_stock` trigger automatically increases product stock.
+4. Trigger **trg_add_stock** automatically increases product stock.
 5. Customers purchase products from the store.
 6. Sales transactions are recorded in the Sales table.
 7. Sale Details store the sold products.
-8. The `trg_reduce_stock` trigger automatically decreases product stock.
-9. SQL Views generate sales and purchase reports for reporting purposes.
+8. Trigger **trg_reduce_stock** automatically decreases product stock.
+9. SQL Views generate sales and purchase reports.
 
 ---
 
@@ -106,6 +106,7 @@ Retail-Management-System-SQL
 ¦   +-- ERD.drawio
 ¦
 +-- screenshots
+¦   +-- Database_Tables.png
 ¦   +-- Query_01_Products.png
 ¦   +-- Query_02_Customers.png
 ¦   +-- Query_03_Suppliers.png
@@ -119,12 +120,11 @@ Retail-Management-System-SQL
 
 # Database Schema (ERD)
 
-The Entity Relationship Diagram (ERD) illustrates the relationships between all database tables and serves as the blueprint of the database design.
+The following Entity Relationship Diagram (ERD) illustrates the database structure and relationships between all tables.
 
-Available files:
+![Database ERD](database/ERD.png)
 
-- `database/ERD.png`
-- `docs/ERD.drawio`
+The database consists of eight main tables connected through Primary Keys and Foreign Keys to maintain data consistency and integrity.
 
 ---
 
@@ -157,13 +157,13 @@ The project includes SQL queries for:
 - Generate sales reports
 - Generate purchase reports
 
-The query results are available in the **screenshots** folder.
+Query results are available in the **screenshots** folder.
 
 ---
 
 # Data Dictionary
 
-The complete database documentation is available in:
+Database documentation is available in:
 
 ```text
 database/Data_Dictionary.xlsx.pdf
@@ -176,23 +176,22 @@ database/Data_Dictionary.xlsx.pdf
 1. Install XAMPP.
 2. Start Apache and MySQL.
 3. Open phpMyAdmin.
-4. Create a new database named:
+4. Create a database named:
 
 ```sql
 retail_mis
 ```
 
-5. Click **Import**.
-6. Select:
+5. Import the following file:
 
 ```text
 database/retail_mis.sql
 ```
 
-7. Click **Go**.
-8. Wait until the import process is completed.
-9. The database, tables, relationships, indexes, views, stored procedures, triggers, and sample data will be created automatically.
-10. Execute SQL queries using the **SQL** tab in phpMyAdmin.
+6. Click **Go**.
+7. Wait until the import process finishes.
+8. All tables, relationships, indexes, views, triggers, stored procedures, and sample data will be created automatically.
+9. Execute SQL queries using the **SQL** tab in phpMyAdmin.
 
 ---
 
@@ -205,9 +204,9 @@ database/retail_mis.sql
 - Inventory Management
 - Sales Management
 - Purchase Management
-- Automatic Stock Update using Triggers
-- SQL Views for Reporting
-- Stored Procedures
+- SQL Views
+- SQL Stored Procedures
+- SQL Triggers
 - SQL Indexing
 - Database Documentation
 
@@ -217,10 +216,10 @@ database/retail_mis.sql
 
 | Folder | Description |
 |----------|-------------|
-| database | Contains the SQL database, ERD image, and Data Dictionary. |
-| docs | Contains the editable Draw.io ERD file. |
-| screenshots | Contains SQL query result screenshots. |
-| README.md | Project documentation. |
+| database | SQL database, ERD image, and Data Dictionary |
+| docs | Editable ERD (.drawio) |
+| screenshots | SQL query result screenshots |
+| README.md | Project documentation |
 
 ---
 
@@ -235,8 +234,8 @@ Through this project, I learned how to:
 - Develop Stored Procedures.
 - Create Triggers for inventory automation.
 - Optimize query performance using Indexes.
-- Produce complete database documentation.
-- Organize a professional SQL portfolio project using GitHub.
+- Produce database documentation.
+- Organize a SQL portfolio project using GitHub.
 
 ---
 
