@@ -1,14 +1,30 @@
-# Retail Management System SQL
+# Retail Management System Database (MySQL)
 
-A portfolio project demonstrating the design and implementation of a Retail Management System database using MySQL.
+A portfolio project demonstrating the design and implementation of a Retail Management System database using MySQL. This project focuses on designing a relational database to manage retail business operations, including products, suppliers, customers, purchases, sales, and inventory management.
 
 ---
 
 # Project Overview
 
-This project was developed to simulate a Retail Management System database that manages product information, suppliers, customers, purchasing transactions, sales transactions, and inventory.
+Retail Management System Database is a MySQL-based relational database project designed to manage daily retail business operations. The system stores and organizes essential business data, including product categories, suppliers, products, customers, purchase transactions, sales transactions, and inventory management.
 
-The project demonstrates the implementation of relational database concepts using MySQL, including database normalization, foreign keys, indexes, views, stored procedures, and triggers.
+The project demonstrates the implementation of relational database concepts such as Primary Keys, Foreign Keys, SQL Views, Stored Procedures, Triggers, Indexing, and database documentation through an Entity Relationship Diagram (ERD) and Data Dictionary.
+
+---
+
+# Business Problem
+
+Many small and medium-sized retail businesses still manage their inventory, sales, and purchasing records manually using spreadsheets or paper-based systems. This approach often leads to duplicate records, inconsistent data, stock inaccuracies, and difficulties in generating business reports.
+
+Without a structured relational database, managing products, suppliers, customers, purchases, and sales becomes inefficient and increases the risk of data inconsistency.
+
+---
+
+# Solution
+
+This project provides a relational database solution using MySQL to organize retail business data efficiently. It integrates product management, supplier management, customer management, purchasing, sales, and inventory tracking into a single database system.
+
+The database also implements SQL Views for reporting, Stored Procedures for reusable operations, Triggers for automatic stock updates, and proper relational database design to maintain data integrity.
 
 ---
 
@@ -19,6 +35,7 @@ The project demonstrates the implementation of relational database concepts usin
 - phpMyAdmin
 - XAMPP
 - Draw.io
+- GitHub
 
 ---
 
@@ -43,6 +60,35 @@ The project demonstrates the implementation of relational database concepts usin
 - Views
 - Stored Procedures
 - Triggers
+
+---
+
+# Database Relationships
+
+| Relationship | Type |
+|--------------|------|
+| Categories ? Products | One-to-Many (1:N) |
+| Suppliers ? Products | One-to-Many (1:N) |
+| Suppliers ? Purchases | One-to-Many (1:N) |
+| Customers ? Sales | One-to-Many (1:N) |
+| Purchases ? Purchase Details | One-to-Many (1:N) |
+| Products ? Purchase Details | One-to-Many (1:N) |
+| Sales ? Sale Details | One-to-Many (1:N) |
+| Products ? Sale Details | One-to-Many (1:N) |
+
+---
+
+# System Workflow
+
+1. Suppliers provide products to the store.
+2. Purchase transactions are recorded in the Purchases table.
+3. Purchase Details store the purchased products.
+4. The `trg_add_stock` trigger automatically increases product stock.
+5. Customers purchase products from the store.
+6. Sales transactions are recorded in the Sales table.
+7. Sale Details store the sold products.
+8. The `trg_reduce_stock` trigger automatically decreases product stock.
+9. SQL Views generate sales and purchase reports for reporting purposes.
 
 ---
 
@@ -71,12 +117,14 @@ Retail-Management-System-SQL
 
 ---
 
-# Database Diagram
+# Database Schema (ERD)
 
-The Entity Relationship Diagram (ERD) is available in:
+The Entity Relationship Diagram (ERD) illustrates the relationships between all database tables and serves as the blueprint of the database design.
 
-- database/ERD.png
-- docs/ERD.drawio
+Available files:
+
+- `database/ERD.png`
+- `docs/ERD.drawio`
 
 ---
 
@@ -106,8 +154,8 @@ The project includes SQL queries for:
 - Display all products
 - Display all customers
 - Display all suppliers
-- Sales report
-- Purchase report
+- Generate sales reports
+- Generate purchase reports
 
 The query results are available in the **screenshots** folder.
 
@@ -115,7 +163,7 @@ The query results are available in the **screenshots** folder.
 
 # Data Dictionary
 
-Database documentation is available in:
+The complete database documentation is available in:
 
 ```text
 database/Data_Dictionary.xlsx.pdf
@@ -134,34 +182,32 @@ database/Data_Dictionary.xlsx.pdf
 retail_mis
 ```
 
-5. Click the **Import** menu.
-6. Select the file:
+5. Click **Import**.
+6. Select:
 
 ```text
 database/retail_mis.sql
 ```
 
 7. Click **Go**.
-8. Wait until the import process finishes.
-9. The database, tables, relationships, sample data, indexes, views, triggers, and stored procedures will be created automatically.
+8. Wait until the import process is completed.
+9. The database, tables, relationships, indexes, views, stored procedures, triggers, and sample data will be created automatically.
 10. Execute SQL queries using the **SQL** tab in phpMyAdmin.
 
 ---
 
 # Project Highlights
 
-This project demonstrates:
-
 - Relational Database Design
 - Database Normalization
 - Entity Relationship Diagram (ERD)
 - Primary Key & Foreign Key Implementation
-- Inventory Management Database
-- Sales Reporting
-- Purchase Reporting
-- SQL Views
-- SQL Stored Procedures
-- SQL Triggers
+- Inventory Management
+- Sales Management
+- Purchase Management
+- Automatic Stock Update using Triggers
+- SQL Views for Reporting
+- Stored Procedures
 - SQL Indexing
 - Database Documentation
 
@@ -171,26 +217,26 @@ This project demonstrates:
 
 | Folder | Description |
 |----------|-------------|
-| database | Contains the MySQL database, ERD image, and Data Dictionary PDF. |
+| database | Contains the SQL database, ERD image, and Data Dictionary. |
 | docs | Contains the editable Draw.io ERD file. |
-| screenshots | Contains screenshots of SQL query results. |
+| screenshots | Contains SQL query result screenshots. |
 | README.md | Project documentation. |
 
 ---
 
 # Learning Outcomes
 
-Through this project, I learned:
+Through this project, I learned how to:
 
-- Database design using MySQL
-- Creating relational databases
-- Implementing Primary Keys and Foreign Keys
-- Creating Views
-- Creating Stored Procedures
-- Creating Triggers
-- Optimizing queries using Indexes
-- Building database documentation
-- Managing a complete SQL portfolio project
+- Design a relational database using MySQL.
+- Create normalized database tables.
+- Implement Primary Keys and Foreign Keys.
+- Build SQL Views for reporting.
+- Develop Stored Procedures.
+- Create Triggers for inventory automation.
+- Optimize query performance using Indexes.
+- Produce complete database documentation.
+- Organize a professional SQL portfolio project using GitHub.
 
 ---
 
@@ -200,4 +246,4 @@ Through this project, I learned:
 
 Bachelor of Information Systems
 
-Portfolio Project for Learning MySQL Database Development
+Portfolio Project — Retail Management System Database (MySQL)
